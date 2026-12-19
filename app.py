@@ -53,30 +53,21 @@ def analyze():
         return jsonify({"error": "Please enter some text to analyze."}), 400
 
     try:
-        prompt = (
-            "You are a neural NLP sentiment, emotion, and bias analyzer. "
-            "Analyze the text below thoroughly and return structured JSON matching the schema.
-"
-            "- sentiment: strictly one of 'Positive', 'Negative', 'Neutral', or 'Mixed'
-"
-            "- confidence: integer from 0 to 100
-"
-            "- polarity_score: float from -1.0 (very negative) to 1.0 (very positive)
-"
-            "- emotions: list of 2 to 4 detected emotions (e.g., Joy, Anger, Frustration, Urgency, Satisfaction, Sarcasm)
-"
-            "- key_phrases: list of 2 to 5 exact short phrases from the input that drive the sentiment
-"
-            "- bias_flag: boolean (true if the text shows strong bias, hostility, or loaded language)
-"
-            "- neutral_rewrite: a calm, objective, neutral version of the input text
-"
-            "- explanation: 1 to 2 clear sentences explaining the classification
-
-"
-            f"INPUT TEXT:
-{text}"
-        )
+        prompt = "\n".join([
+            "You are a neural NLP sentiment, emotion, and bias analyzer.",
+            "Analyze the text below thoroughly and return structured JSON matching the schema.",
+            "- sentiment: strictly one of 'Positive', 'Negative', 'Neutral', or 'Mixed'",
+            "- confidence: integer from 0 to 100",
+            "- polarity_score: float from -1.0 (very negative) to 1.0 (very positive)",
+            "- emotions: list of 2 to 4 detected emotions (e.g., Joy, Anger, Frustration, Urgency, Satisfaction, Sarcasm)",
+            "- key_phrases: list of 2 to 5 exact short phrases from the input that drive the sentiment",
+            "- bias_flag: boolean (true if the text shows strong bias, hostility, or loaded language)",
+            "- neutral_rewrite: a calm, objective, neutral version of the input text",
+            "- explanation: 1 to 2 clear sentences explaining the classification",
+            "",
+            "INPUT TEXT:",
+            text,
+        ])
 
         response_schema = {
             "type": "OBJECT",
